@@ -16,6 +16,11 @@ app.put('/users/:id',(req,res) => {
     const userData = req.body
     res.send(`User ${userId} Updated with name: ${userData.name}`)
 })
+app.delete('/users/:id',(req,res) => {
+    const userId = req.params.id
+    const userData = req.body
+    res.send(`User ${userId} Deleted`)
+})
 
 app.listen(Port, () => {
   console.log(`server is running https:localhost:${Port}`);
