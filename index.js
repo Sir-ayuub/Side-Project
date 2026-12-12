@@ -6,10 +6,14 @@ const Port = 5000
 
 app.post('/users',(req,res) => {
     const {username,email,password,role} = req.body
-    sql='insert into users values(null,?,?,?,?)'
+          if(!username || !email || !password || !role) {
+            return res.status(500).json({
+              message: 'all fields are required'
+            })
+          }
+    sql='insert into users (username,email,password,Role) values(?,?,?,?)'
     conn.query(sql,[username,email,password,role],(err,result) => {
-      if(!username || !!email || !password || !role) 
-        return 'all is require please file'
+
         if(err) 
           return res.status(500).json({
               error : err.message
