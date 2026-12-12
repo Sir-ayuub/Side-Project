@@ -60,7 +60,7 @@ export const updateUser = (req, res) => {
       });
     }
     res.json({
-      message: `Updated ${username} Successfully`,
+      message: `Updated ${username} Successfully!`,
     });
   });
 };
