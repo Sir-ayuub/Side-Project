@@ -29,8 +29,9 @@ app.post("/users", (req, res) => {
 app.put("/users/:id", (req, res) => {
   const { id } = req.params;
   const { username, email, password, role } = req.body;
-  sql = "update users set username=?, email=?, password=?, Role=? where userId = ?";
-  conn.query(sql, [username,email,password,role,id], (err, result) => {
+  sql =
+    "update users set username=?, email=?, password=?, Role=? where userId = ?";
+  conn.query(sql, [username, email, password, role, id], (err, result) => {
     if (err) {
       return res.status(500).json({
         message: "User is not found",
@@ -41,6 +42,14 @@ app.put("/users/:id", (req, res) => {
     });
   });
 });
+// get users
+app.get('/users',(req,res) => {
+  sql= `select username,email,Role from users where Role = 'user' `
+  conn.query(sql,(err,resut) => {
+    if(err) return res.status(500).json({error: err.message})
+      res.send(resut)
+  })
+})
 
 app.listen(Port, () => {
   console.log(`Server running successfully Port ${Port}`);
