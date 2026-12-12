@@ -6,6 +6,7 @@ const Port = 5000;
 
 
 app.use('/users',userRouter)
+app.use('/uploads', express.static('uploads'))
 app.listen(Port, () => {
   console.log(`Server running successfully Port ${Port}`);
 });

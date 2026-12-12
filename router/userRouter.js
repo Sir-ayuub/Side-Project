@@ -5,7 +5,7 @@ const router = express.Router()
 router.get('/', getAllUsers)
 router.post('/', createUser)
 router.put('/:id',updateUser)
-router.post('/:id',upload.single('file'), uploadImage )
+router.post('/:id/profile',upload.single('file'), uploadImage )
 
 
 export default router

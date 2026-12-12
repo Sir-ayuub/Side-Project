@@ -2,8 +2,8 @@ import conn from "../config/db.js";
 
 export const uploadImage = (req,res) => {
     const {id} = req.params
-    if(req.file) {
-        return res.status(500).json({
+    if(!req.file) {
+      return res.status(400).json({
             message: 'Image is required!'
         })
     }
