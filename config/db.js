@@ -3,7 +3,7 @@ const conn = mysql.createConnection({
     host: 'localhost',
     root: 'user',
     password1: '',
-    database: '',
+    database: 'Ayub',
     port: '3307'
 })
 
