@@ -1,9 +1,11 @@
 import express from 'express'
-import { createUser, getAllUsers, updateUser } from '../controllers/userController.js';
+import { createUser, getAllUsers, updateUser, uploadImage } from '../controllers/userController.js';
+import { upload } from '../middleware/upload.js';
 const router = express.Router()
 router.get('/', getAllUsers)
 router.post('/', createUser)
 router.put('/:id',updateUser)
+router.post('/:id',upload.single('file'), uploadImage )
 
 
 export default router

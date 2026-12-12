@@ -1,4 +1,24 @@
 import conn from "../config/db.js";
+
+export const uploadImage = (req,res) => {
+    const {id} = req.params
+    if(req.file) {
+        return res.status(500).json({
+            message: 'Image is required!'
+        })
+    }
+    const sql = 'update users set sawiro=? where userId=?'
+    conn.query(sql,[req.file.filename,id],(err,result)=> {
+        if(err) {
+            return res.status(500).json({
+                error: err.message
+            })
+        }
+        res.json({
+            message: 'Image Upload Successfully!'
+        })
+    })
+}
 export const getAllUsers = (req, res) => {
   const sql = `select username,email,Role from users where Role = 'user' `;
   conn.query(sql, (err, resut) => {
