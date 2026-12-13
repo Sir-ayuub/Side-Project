@@ -29,7 +29,7 @@ export const createUser = (req, res) => {
   const { username, email, password, role } = req.body;
   if (!username || !email || !password || !role) {
     return res.status(500).json({
-      message: "all fields are required",
+      message: "all fields are required!",
     });
   }
   const sql =
