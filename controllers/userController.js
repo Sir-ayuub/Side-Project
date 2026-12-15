@@ -66,5 +66,6 @@ export const updateUser = (req, res) => {
 };
 
 export const deleteUser = (req,res)=>{
+  const {id} = req.body
   
 }
