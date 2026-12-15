@@ -64,3 +64,7 @@ export const updateUser = (req, res) => {
     });
   });
 };
+
+export const deleteUser = (req,res)=>{
+  
+}
