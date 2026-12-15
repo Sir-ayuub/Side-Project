@@ -65,7 +65,18 @@ export const updateUser = (req, res) => {
   });
 };
 
-export const deleteUser = (req,res)=>{
-  const {id} = req.body
-  
-}
+export const deleteUser = (req, res) => {
+  const { id } = req.body;
+  const {username} = req.body
+  const sql = "delete into users where userId = ?";
+  conn.query(sql, [id,username], (err, result) => {
+    if(err){
+      res.status(404).json({
+        error: err.message
+      })
+    }
+
+    res.send(`This User ${username} is Deleted!`)
+
+  });
+};
