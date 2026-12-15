@@ -74,8 +74,13 @@ export const deleteUser = (req, res) => {
         error: err.message
       })
     }
-
-    res.send(`This User  is Deleted!`)
-
+    if(result.affectedRows === 0) {
+      res.status(404).json({
+        message: `This user isn't found`
+      })
+    }else 
+     return res.status(200).json({
+      message : `Deleted ${id} User!`
+     })
   });
 };
