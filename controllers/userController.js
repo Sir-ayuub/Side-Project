@@ -87,7 +87,7 @@ export const deleteUser = (req, res) => {
     }
     if(result.affectedRows === 0) {
       res.status(404).json({
-        message: `This user isn't found`
+        message: `This user isn't found!`
       })
     }else 
      return res.status(200).json({
