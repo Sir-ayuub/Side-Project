@@ -61,8 +61,14 @@ export const updateUser = (req, res) => {
   conn.query(sql, [username, email, password, role, id], (err, result) => {
     if (err) {
       return res.status(500).json({
-        message: "User is not found.",
+        message: `error is ${err.message}`,
       });
+      
+    }
+     if(result.affectedRows === 0) {
+      res.status(500).json({
+        message: 'User not found.'
+      })
     }
     res.json({
       message: `Updated ${username} Successfully!`,
