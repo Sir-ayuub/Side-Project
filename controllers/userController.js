@@ -19,7 +19,7 @@ export const uploadImage = (req, res) => {
   });
 };
 export const getAllUsers = (req, res) => {
-  const sql = `select username,email,Role,password from users where Role = 'user' `;
+  const sql = `select username,email,password from users where Role = 'user' `;
   conn.query(sql, (err, resut) => {
     if (err) return res.status(500).json({ error: err.message });
     res.send(resut);
