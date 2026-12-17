@@ -5,6 +5,7 @@ import { protect } from '../middleware/protect.js';
 
 const router = express.Router()
 router.post('/register', register)
+router.post('/register', register)
 router.post('/login', login)
 router.post('/service/:id', protect,  addService)
 export default router

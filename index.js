@@ -14,5 +14,5 @@ app.use('/profile',admin)
 
 
 app.listen(Port, () => {
-  console.log(`Server running successfully Port ${Port}`);
+  console.log(`Server running successfully Port: ${Port}`);
 });

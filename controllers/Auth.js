@@ -13,7 +13,7 @@ export const register = (req, res) => {
     }
     if (result.length > 0) {
       return res.status(400).json({
-        message: "Email already in use",
+        message: "Email already in use!",
       });
     }
     // create new users
