@@ -3,5 +3,5 @@ import { login, register } from '../controllers/Auth.js';
 
 const router = express.Router()
 router.post('/register', register)
-router.post('/', login)
+router.post('/login', login)
 export default router

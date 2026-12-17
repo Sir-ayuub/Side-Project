@@ -38,19 +38,29 @@ export const register = (req, res) => {
 
 export const login = (req, res) => {
   const { email, password } = req.body;
-  const sql = "select * from users where email=?";
+
+  const sql = "SELECT * FROM users WHERE email = ?";
+
   db.query(sql, [email], (err, result) => {
-    if (err) return `err ${err.message}`;
-    if (result.length === 0 || result[0].password != password) {
-      res.status(401).json({
-        message: "Invalid email or password",
+    if (err) {
+      return res.status(500).json({
+        message: err.message
       });
     }
-  });
-  const user = result[0];
-  const token = generateToke(user.id);
-  res.json({
-    message: "Login successful",
-    token,
+
+    if (result.length === 0 || result[0].password !== password) {
+      return res.status(401).json({
+        message: "Invalid email or password"
+      });
+    }
+
+    const user = result[0];
+
+    const token = generateToke(user.userId);
+
+    return res.json({
+      message: "Login successful",
+      token
+    });
   });
 };
