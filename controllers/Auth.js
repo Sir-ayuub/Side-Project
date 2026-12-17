@@ -56,7 +56,7 @@ export const login = (req, res) => {
 
     const user = result[0];
 
-    const token = generateToke(user.userId);
+    const token = generateToke(user.id);
 
     return res.json({
       message: "Login successful",

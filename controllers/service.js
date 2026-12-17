@@ -1,9 +1,10 @@
 import db from '../config/db.js'
 
 export const addService = (req,res) => {
-        const {service_type,price} = req.body
-        const sql ='insert into service (service_type,price) values (?,?)'
-        db.query(sql,[service_type,price],(err,result) => {
+    const {id} = req.params;
+        const {app_type,price} = req.body
+        const sql ='insert into appointment (id,app_type,price) values (?,?,?)'
+        db.query(sql,[id,app_type,price],(err,result) => {
             if(err) {
              return   res.status(400).json({
                     message: `err ${err.message}`
@@ -15,7 +16,8 @@ export const addService = (req,res) => {
                 })
             }
             res.status(201).json({
-                message: 'Created Service successfully!'
+                message: 'Created Service successfully!',
+                appointmentId: result.insertId
             })
         })
 }
