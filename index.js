@@ -8,6 +8,7 @@ const Port = 5000;
 
 
 app.use('/auth',userRouter)
+app.use('/services',userRouter)
 app.listen(Port, () => {
   console.log(`Server running successfully Port ${Port}`);
 });
