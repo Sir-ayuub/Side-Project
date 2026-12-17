@@ -3,7 +3,7 @@ import { generateToke } from "../utils/generateToke.js";
 
 // register
 export const register = (req, res) => {
-  const { name, email, password } = req.body;
+  const { name, email, password, role } = req.body;
   const sql = "select id from users where email = ?";
   db.query(sql, [email], (err, result) => {
     if (err) {
@@ -17,8 +17,8 @@ export const register = (req, res) => {
       });
     }
     // create new users
-    const insertUser = `insert into users (name,email,password) values (?,?,?)`;
-    db.query(insertUser, [name, email, password], (err, result) => {
+    const insertUser = `insert into users (name,email,password,role) values (?,?,?,?)`;
+    db.query(insertUser, [name, email, password,role], (err, result) => {
        if (err) {
       return res.status(500).json({
         message: err.message
