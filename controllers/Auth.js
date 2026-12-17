@@ -4,10 +4,14 @@ import { generateToke } from "../utils/generateToke.js";
 // register
 export const register = (req, res) => {
   const { name, email, password } = req.body;
-  const sql = "select userId from users where email = ?";
+  const sql = "select id from users where email = ?";
   db.query(sql, [email], (err, result) => {
-    if (err) return `error ${err.message}`;
-    if (result.length === 0) {
+    if (err) {
+      return res.status(500).json({
+        message: err.message
+      });
+    }
+    if (result.length > 0) {
       return res.status(400).json({
         message: "Email already in use",
       });
@@ -15,7 +19,11 @@ export const register = (req, res) => {
     // create new users
     const insertUser = `insert into users (name,email,password) values (?,?,?)`;
     db.query(insertUser, [name, email, password], (err, result) => {
-      if (err) return `error ${err.message}`;
+       if (err) {
+      return res.status(500).json({
+        message: err.message
+      });
+    }
       const token = generateToke(result.insertId);
       console.log(token);
       res.status(201).json({

@@ -3,7 +3,7 @@ export const conn = mysql.createConnection({
     host: 'localhost',
    user: 'root',
     password: '',
-    database: 'Ayub',
+    database: 'DentalClinic',
     port: '3307'
 })
 export default conn
